@@ -2,7 +2,7 @@
 
 **A public co-design table where residents and AI agents reshape one street block together. The agents advise; people decide.**
 
-Live prototype: https://romanjahandideh.github.io/open-block/
+Live prototype: https://romanjahandideh.github.io/open-block/ · Project page: https://romanjahandideh.com/projects/open-block.html
 
 By Roman Jahandideh. This is an independent research prototype. It is not affiliated with or endorsed by any university lab or city.
 
