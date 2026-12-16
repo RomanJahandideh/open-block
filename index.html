@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open Block | A public co-design table for people and AI agents · Roman Jahandideh</title>
+  <meta name="description" content="Open Block is a live research prototype by Roman Jahandideh: residents and transparent AI agents reshape one street block together. The agents explain, cite and admit gaps; people decide, and disagreement stays on the record.">
+  <meta name="author" content="Roman Jahandideh">
+  <meta name="theme-color" content="#1F2B27">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Open Block · Roman Jahandideh">
+  <meta property="og:description" content="A live co-design table where residents and transparent AI agents shape one street block. Agents advise and cite; people decide.">
+  <meta property="og:image" content="https://romanjahandideh.github.io/open-block/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Open Block: an isometric street block with houses, trees and a proposed corner building, beside the title and Roman Jahandideh's name.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css?v=1">
+</head>
+<body>
+  <a class="skip" href="#table">Skip to the co-design table</a>
+  <header class="top">
+    <a class="brand" href="#top"><img src="assets/favicon.svg" alt="" width="30" height="30"><span>Open Block<small>Roman Jahandideh · research prototype</small></span></a>
+    <nav aria-label="Sections"><a href="#table">Table</a><a href="#agents">Agents</a><a href="#questions">Questions</a><a href="#study">Study</a><a href="#limits">Limits</a></nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <p class="eyebrow">Human-AI co-design · Civic technology · Urban knowledge</p>
+      <h1>Open Block</h1>
+      <p class="sub">A public co-design table where residents and AI agents reshape one street block together. <em>The agents advise. People decide.</em></p>
+      <p class="by"><span>Roman Jahandideh</span> · Interactive Arts and Technology, Simon Fraser University</p>
+      <p class="lead">Planning rules and environmental tradeoffs are hard to read for the people who live with the results. AI agents could translate them, or they could quietly take over the decisions. Open Block tests a different arrangement: agents that cite the rule they used and say "not covered" when they do not know, while people keep the decisions and their disagreements stay on the record.</p>
+      <div class="cta"><a class="btn solid big" href="#table">Try the live table</a><button type="button" class="btn big" id="example">Load an example session</button></div>
+    </section>
+
+    <section id="table" class="table-wrap" aria-labelledby="table-h">
+      <div class="table-head">
+        <h2 id="table-h">The co-design table</h2>
+        <div class="me" aria-live="polite">Seat: <span id="me"></span></div>
+      </div>
+
+      <div class="controls">
+        <div class="ctrl">
+          <span class="ctrl-l" id="init-l">Agent initiative</span>
+          <div id="initiative" class="seg" role="group" aria-labelledby="init-l">
+            <button type="button" data-level="off" title="No AI advice at all">Off</button>
+            <button type="button" data-level="explain" title="Agents check rules and compute proxies, no suggestions">Explain</button>
+            <button type="button" data-level="suggest" title="The facilitator agent also suggests ideas in the panel">Suggest</button>
+            <button type="button" data-level="draft" title="The facilitator agent drafts ideas onto the block for people to accept">Draft</button>
+          </div>
+        </div>
+        <div class="ctrl sunctl">
+          <label class="ctrl-l" for="hour">Sun</label>
+          <input type="range" id="hour" min="8" max="18" step="1" value="15">
+          <output id="hour-out" for="hour">15:00</output>
+        </div>
+        <button type="button" class="btn sm" id="reset">Clear table</button>
+      </div>
+
+      <div class="workspace">
+        <div class="left">
+          <div id="tools" class="tools" role="toolbar" aria-label="Things to propose">
+            <button type="button" class="tool" data-tool="tree"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="12" r="9" fill="#4d8c50"/><rect x="14.5" y="18" width="3" height="10" rx="1.5" fill="#6e4d34"/></svg><span>Tree</span></button>
+            <button type="button" class="tool" data-tool="raingarden"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 22l12-7 12 7-12 7z" fill="#7d9bb0"/><circle cx="11" cy="17" r="3" fill="#5a9a4e"/><circle cx="21" cy="17" r="3" fill="#5a9a4e"/><circle cx="16" cy="13" r="3" fill="#5a9a4e"/></svg><span>Rain garden</span></button>
+            <button type="button" class="tool" data-tool="bench"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="14" width="22" height="4" rx="1" fill="#b07a46"/><rect x="5" y="9" width="22" height="3" rx="1" fill="#8d5f34"/><rect x="7" y="18" width="2" height="7" fill="#444"/><rect x="23" y="18" width="2" height="7" fill="#444"/></svg><span>Bench</span></button>
+            <button type="button" class="tool" data-tool="corral"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="9" cy="20" r="6" fill="none" stroke="#1b2a24" stroke-width="2"/><circle cx="23" cy="20" r="6" fill="none" stroke="#1b2a24" stroke-width="2"/><path d="M9 20l6-9 8 9" fill="none" stroke="#e05a3a" stroke-width="2.4"/></svg><span>Bike corral</span></button>
+            <button type="button" class="tool" data-tool="laneway"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="11" width="18" height="16" fill="#efe8dc" stroke="#9a8f7f"/><rect x="6" y="8" width="20" height="4" fill="#5f8a52"/><rect x="11" y="16" width="5" height="5" fill="#6f8ea0"/><rect x="18" y="17" width="4" height="10" fill="#9a6b3e"/></svg><span>Laneway home</span></button>
+            <button type="button" class="tool" data-tool="garden"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="19" width="24" height="7" rx="1" fill="#9b6f45"/><circle cx="9" cy="17" r="3.4" fill="#4f9445"/><circle cx="16" cy="16" r="3.4" fill="#6cab55"/><circle cx="23" cy="17" r="3.4" fill="#4f9445"/></svg><span>Shared garden</span></button>
+            <button type="button" class="tool" data-tool="plaza"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 24l13-7 13 7-13 7z" fill="#d9b98f"/><path d="M8 13q8-9 16 0z" fill="#e05a3a"/><rect x="15.3" y="13" width="1.4" height="11" fill="#555"/></svg><span>Street plaza</span></button>
+            <button type="button" class="tool" data-tool="infill"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="8" y="3" width="16" height="26" fill="#ece4d6" stroke="#a89c88"/><g fill="#7c98a8"><rect x="11" y="6" width="4" height="4"/><rect x="17" y="6" width="4" height="4"/><rect x="11" y="12" width="4" height="4"/><rect x="17" y="12" width="4" height="4"/><rect x="11" y="18" width="4" height="4"/><rect x="17" y="18" width="4" height="4"/></g><rect x="8" y="24" width="16" height="2" fill="#e05a3a"/></svg><span>4-storey homes</span></button>
+          </div>
+          <p id="tool-hint" class="hint"></p>
+        </div>
+
+        <div class="stage">
+          <svg id="scene" viewBox="34 52 622 404" role="application" tabindex="0" aria-label="Isometric map of the street block. Use arrow keys to move and Enter to place or inspect." aria-describedby="tool-hint">
+            <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1F2B27"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="6" fill="rgba(0,0,0,.08)"/></pattern></defs>
+            <g id="world"></g>
+          </svg>
+          <div id="tip" class="tip" aria-hidden="true"></div>
+          <div id="replay-banner" class="replay-banner" hidden><span>Replaying the ledger</span><button type="button" class="btn sm solid">Back to live</button></div>
+          <div class="legend" aria-hidden="true"><span class="lg ok"></span>Allowed <span class="lg ask"></span>Needs approval <span class="lg no"></span>Against a rule <span class="lg nc"></span>Not covered</div>
+        </div>
+
+        <aside class="panel" aria-label="Agents, details, people and ledger">
+          <div class="ptabs" role="tablist" aria-label="Panel">
+            <button role="tab" class="ptab" data-tab="agents" id="t-agents" aria-controls="panel-agents">Agents</button>
+            <button role="tab" class="ptab" data-tab="item" id="t-item" aria-controls="panel-item">Details</button>
+            <button role="tab" class="ptab" data-tab="people" id="t-people" aria-controls="panel-people">People</button>
+            <button role="tab" class="ptab" data-tab="ledger" id="t-ledger" aria-controls="panel-ledger">Ledger</button>
+          </div>
+          <div class="ppanel" id="panel-agents" role="tabpanel" aria-labelledby="t-agents" tabindex="0"></div>
+          <div class="ppanel" id="panel-item" role="tabpanel" aria-labelledby="t-item" tabindex="0" hidden></div>
+          <div class="ppanel" id="panel-people" role="tabpanel" aria-labelledby="t-people" tabindex="0" hidden></div>
+          <div class="ppanel" id="panel-ledger" role="tabpanel" aria-labelledby="t-ledger" tabindex="0" hidden></div>
+        </aside>
+      </div>
+
+      <div id="metrics" class="metrics" aria-live="polite" aria-label="Block indicators, compared with today"></div>
+      <p class="fine">Fictional block, sample bylaw and illustrative proxies. Nothing leaves this browser.</p>
+    </section>
+
+    <section class="how">
+      <h2>How the table works</h2>
+      <ol class="steps">
+        <li><b>Take a seat.</b> Each person picks a name and a role: renter, homeowner, business owner and others. Open more windows for more seats; they stay in sync live.</li>
+        <li><b>Propose.</b> Pick an item and tap the block. Outlines show what the sample bylaw says before you commit.</li>
+        <li><b>Read the agents.</b> The bylaw agent quotes its rule card. The climate agent shows how homes, canopy, permeable ground, parking and shade move. The facilitator agent suggests, or drafts, at the level the group chooses.</li>
+        <li><b>Decide together.</b> Support, raise a concern, comment or withdraw. Withdrawn items leave an outline, and disagreements are never averaged away.</li>
+        <li><b>Look back.</b> The ledger records who did what and which rule or formula each agent used. Scrub the replay to see how the block changed.</li>
+      </ol>
+    </section>
+
+    <section id="agents" class="agents">
+      <h2>What the agents may and may not do</h2>
+      <div class="cards">
+        <article class="card"><span class="av av-rule" aria-hidden="true">B</span><h3>Bylaw agent</h3><p><b>May:</b> check a proposal against numbered rule cards, quote the rule, and flag "needs approval" or "against the rule".</p><p><b>May not:</b> block a proposal, or invent a rule. When nothing applies it says "not covered".</p></article>
+        <article class="card"><span class="av av-climate" aria-hidden="true">C</span><h3>Climate agent</h3><p><b>May:</b> compute simple proxies for homes, tree canopy, permeable ground, curb parking and yard shade under a moving sun, and show its formulas.</p><p><b>May not:</b> present proxies as a simulation or rank people's choices.</p></article>
+        <article class="card"><span class="av av-fac" aria-hidden="true">F</span><h3>Facilitator agent</h3><p><b>May:</b> at Suggest, offer ideas in the panel; at Draft, place ghost proposals that need a person to accept them.</p><p><b>May not:</b> accept its own drafts, vote, remove anyone's proposal or resolve a disagreement.</p></article>
+      </div>
+      <p class="quiet">In this prototype the agents are deterministic and rule-based, standing in for language-model agents so that every answer can be traced. A study version could swap in a language model behind the same contract: cite a source, say "not covered", never decide.</p>
+    </section>
+
+    <section id="questions" class="questions">
+      <h2>Research questions</h2>
+      <ol class="rq">
+        <li><span>RQ1</span>How does the level of agent initiative (off, explain, suggest, draft) change who proposes, who decides and how disagreement is handled at a public co-design table?</li>
+        <li><span>RQ2</span>Do cited rule cards and explicit "not covered" answers help non-expert participants calibrate their trust in agent advice?</li>
+        <li><span>RQ3</span>When performance proxies such as shade, canopy and permeable ground are visible during discussion, which tradeoffs do participants raise, and which do they accept?</li>
+      </ol>
+    </section>
+
+    <section id="study" class="study">
+      <h2>A possible study <span class="chip nc">not yet run</span></h2>
+      <div class="cols">
+        <div><h3>Design</h3><p>Small groups of four to six residents work through the same block four times, once per initiative level, in counterbalanced order. A facilitator keeps time but does not steer proposals.</p></div>
+        <div><h3>Data</h3><p>The ledger itself (proposal origin, uptake and dismissal of agent suggestions, reversals, withdrawals), short trust and comprehension questions about the rule cards, and a group conversation after each session.</p></div>
+        <div><h3>Ethics</h3><p>Any pilot would run only after research ethics approval. Participants would use pseudonyms, could withdraw at any time, and sessions would stay on the device unless exported with consent.</p></div>
+      </div>
+      <p class="quiet">No data has been collected, and this page reports no findings.</p>
+    </section>
+
+    <section id="limits" class="limits">
+      <h2>What this prototype is and is not</h2>
+      <ul class="lims">
+        <li>The block, its houses and the sample bylaw are fictional. Nothing here is legal or planning advice.</li>
+        <li>The agents are rule-based stand-ins. They make no network calls and use no language model.</li>
+        <li>Shade, canopy and permeability are illustrative proxies with simple formulas, not an environmental simulation.</li>
+        <li>Live sync works between windows of the same browser. Seats on different devices would need a small relay server, described in the README.</li>
+        <li>Sessions are stored only in this browser. Export saves a JSON file you choose to keep.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p><b>Roman Jahandideh</b> · <a href="https://romanjahandideh.com">romanjahandideh.com</a> · <a href="https://github.com/RomanJahandideh/open-block">Source on GitHub</a></p>
+    <p class="quiet">Open Block is an independent research prototype. It is not affiliated with or endorsed by any university lab or city.</p>
+  </footer>
+
+  <div id="toast" class="toast" aria-hidden="true"></div>
+  <div id="live" class="sr-only" aria-live="polite"></div>
+  <script src="assets/app.js?v=1"></script>
+</body>
+</html>

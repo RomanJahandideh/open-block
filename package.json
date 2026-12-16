@@ -1,0 +1,15 @@
+{
+  "name": "open-block",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A public co-design table where residents and transparent AI agents reshape one street block.",
+  "license": "MIT",
+  "author": "Roman Jahandideh",
+  "scripts": {
+    "start": "npx serve .",
+    "test": "node tests/e2e.cjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.48.2"
+  }
+}
